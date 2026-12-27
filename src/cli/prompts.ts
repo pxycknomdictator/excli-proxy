@@ -1,3 +1,4 @@
+import { displayBanner } from "./display";
 import { isCancel, select } from "@clack/prompts";
 import { generateOptions, terminate } from "../utils";
 import { USES_OF_WEB_SERVER, WEB_SERVERS } from "../config";
@@ -26,7 +27,6 @@ async function promptProxyMode(): Promise<WEB_SERVER_MODE> {
 }
 
 export async function interactiveMode(): Promise<Config> {
-    const { displayBanner } = await import("./display");
     displayBanner();
 
     const webServer = await promptWebServer();
